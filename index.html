@@ -150,7 +150,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--sun);outline-offset
     <div>
       <h2>Amazon Haul: la cucina sotto i 20 €</h2>
       <p>Lo spazio low cost di Amazon, con articoli da 1 a 20 € e le stesse garanzie di Amazon.it. Perfetto per utensili, contenitori e piccoli gadget smart.</p>
-      <a class="hbtn" id="haulbtn" target="_blank" rel="sponsored nofollow noopener">Apri Amazon Haul →</a>
+      <a class="hbtn" id="haulbtn" rel="sponsored nofollow">Apri Amazon Haul →</a>
     </div>
     <div class="ideas" id="ideas"></div>
   </div>
@@ -239,22 +239,20 @@ document.getElementById('grid').innerHTML = cats.map(c=>`
     <h3>${esc(c.t)}</h3>
     <p>${esc(c.d)}</p>
     <ul>${c.b.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
-    <a class="go" href="${esc(link(c.q))}" target="_blank" rel="sponsored nofollow noopener">Vedi su Amazon.it →</a>
+    <a class="go" href="${esc(link(c.q))}" rel="sponsored nofollow">Vedi su Amazon.it →</a>
   </article>`).join('');
 const pop = ['friggitrice ad aria doppio cestello','robot aspirapolvere','lampadina smart','macchina caffè automatica'];
-document.getElementById('chips').innerHTML = pop.map(p=>`<a href="${esc(link(p))}" target="_blank" rel="sponsored nofollow noopener">${esc(p)}</a>`).join('');
+document.getElementById('chips').innerHTML = pop.map(p=>`<a href="${esc(link(p))}" rel="sponsored nofollow">${esc(p)}</a>`).join('');
 document.getElementById('cerca').addEventListener('submit', e=>{
   e.preventDefault();
   const v = document.getElementById('q').value.trim();
   if(!v) return;
-  const a = document.createElement('a');
-  a.href = link(v); a.target = '_blank'; a.rel = 'sponsored nofollow noopener';
-  document.body.appendChild(a); a.click(); a.remove();
+  window.location.href = link(v);
 });
 document.getElementById('haulbtn').href = 'https://www.amazon.it/haul?tag=' + encodeURIComponent(TAG);
 const cheap = ['Utensili in silicone','Contenitori ermetici','Organizer per cassetti','Timer da cucina digitale','Pellicola cera d\'api','Accessori friggitrice ad aria'];
 const under20 = q => link(q) + '&rh=p_36%3A-2000';
-document.getElementById('ideas').innerHTML = cheap.map(c=>`<a href="${esc(under20(c))}" target="_blank" rel="sponsored nofollow noopener">${esc(c)}<span>≤ 20 €</span></a>`).join('');
+document.getElementById('ideas').innerHTML = cheap.map(c=>`<a href="${esc(under20(c))}" rel="sponsored nofollow">${esc(c)}<span>≤ 20 €</span></a>`).join('');
 document.getElementById('yr').textContent = new Date().getFullYear();
 }
 </script>
