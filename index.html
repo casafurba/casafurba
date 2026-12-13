@@ -18,6 +18,7 @@ a{color:inherit}.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
 html{scroll-padding-top:72px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<script data-goatcounter="https://casafurbs.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
 
@@ -247,12 +248,20 @@ document.getElementById('cerca').addEventListener('submit', e=>{
   e.preventDefault();
   const v = document.getElementById('q').value.trim();
   if(!v) return;
+  track('search: ' + v);
   window.location.href = link(v);
 });
 document.getElementById('haulbtn').href = 'https://www.amazon.it/haul?tag=' + encodeURIComponent(TAG);
 const cheap = ['Utensili in silicone','Contenitori ermetici','Organizer per cassetti','Timer da cucina digitale','Pellicola cera d\'api','Accessori friggitrice ad aria'];
 const under20 = q => link(q) + '&rh=p_36%3A-2000';
 document.getElementById('ideas').innerHTML = cheap.map(c=>`<a href="${esc(under20(c))}" rel="sponsored nofollow">${esc(c)}<span>≤ 20 €</span></a>`).join('');
+function track(label){
+  try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({path: 'amazon-click', title: label, event: true}); } catch(e) {}
+}
+document.addEventListener('click', e => {
+  const a = e.target.closest && e.target.closest('a[rel~="sponsored"]');
+  if (a) track((a.textContent || '').trim().slice(0, 60));
+});
 document.getElementById('yr').textContent = new Date().getFullYear();
 }
 </script>
